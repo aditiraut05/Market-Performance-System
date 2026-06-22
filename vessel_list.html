@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Vessels</h2>
+<ul class="list-group">
+    {% for vessel in vessels %}
+    <li class="list-group-item">
+        {{ vessel.vessel_name }} (Region: {{ vessel.region.name }}, Hire Rate: {{ vessel.hire_rate }})
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}

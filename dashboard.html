@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Vessel Performance Dashboard</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Vessel</th>
+            <th>Region</th>
+            <th>Hire Rate</th>
+            <th>Market Rate</th>
+            <th>Difference</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for perf in performances %}
+        <tr>
+            <td>{{ perf.vessel.vessel_name }}</td>
+            <td>{{ perf.vessel.region.name }}</td>
+            <td>{{ perf.hire_rate }}</td>
+            <td>{{ perf.market_rate }}</td>
+            <td>{{ perf.difference }}</td>
+            <td>{{ perf.performance_date }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<canvas id="performanceChart"></canvas>
+{% endblock %}
